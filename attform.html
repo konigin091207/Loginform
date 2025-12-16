@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Upload Form</title>
+<style>
+    body {
+        font-family: 'Comic Neue', 'Segoe Script', cursive;
+        background: linear-gradient(135deg, #f8efe6, #e0d5c1);
+        color: #3a2e23;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .form-container {
+        background: #fff9f2;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        max-width: 400px;
+        width: 90%;
+        border: 2px solid #c6b299;
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: normal;
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #d0b89a;
+        border-radius: 8px;
+        background: #fff3e6;
+        font-family: inherit;
+        font-size: 1em;
+        color: #3a2e23;
+        outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+        border-color: #b08868;
+    }
+
+    input[type="file"] {
+        margin-top: 8px;
+    }
+
+    button {
+        margin-top: 20px;
+        width: 100%;
+        background: #b08868;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 1.1em;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    button:hover {
+        background: #a27454;
+    }
+
+    .upload-preview {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .upload-preview img {
+        max-width: 100px;
+        border-radius: 50%;
+        margin-top: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>My Personal Form ✍️</h2>
+    <form>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Type here...">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="example@email.com">
+
+        <label for="bio">About You</label>
+        <textarea id="bio" rows="4" placeholder="Write something about yourself..."></textarea>
+
+        <label for="photo">Upload Your Picture</label>
+        <input type="file" id="photo" accept="image/*" onchange="previewImage(event)">
+        <div class="upload-preview" id="preview"></div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+function previewImage(event) {
+    const reader = new FileReader();
+    reader.onload = function() {
+        const output = document.getElementById('preview');
+        output.innerHTML = '<img src="' + reader.result + '" alt="Preview">';
+    };
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>

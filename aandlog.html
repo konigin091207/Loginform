@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Orange Login</title>
+
+  <style>
+    /* --- Global Styles --- */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fffaf2; /* Soft orange-white tone */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* --- Main Container --- */
+    .login-container {
+      display: flex;
+      width: 90%;
+      max-width: 950px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    /* --- Left Visual Section --- */
+    .login-visual {
+      flex: 1;
+      background: linear-gradient(135deg, #ff914d 0%, #ff6b00 100%);
+      color: white;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .visual-heading {
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .visual-text {
+      font-size: 1.1em;
+      line-height: 1.5;
+    }
+
+    /* --- Right Form Section --- */
+    .login-form-wrapper {
+      flex: 1;
+      background-color: white;
+      padding: 60px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #333;
+    }
+
+    .form-heading {
+      font-size: 2em;
+      color: #ff6b00;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* --- Form Elements --- */
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    /* Focus Effect */
+    .input-group input:focus {
+      border-color: #ff914d;
+      box-shadow: 0 0 5px rgba(255, 145, 77, 0.5);
+      outline: none;
+    }
+
+    /* --- Options Group --- */
+    .options-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      font-size: 0.95em;
+    }
+
+    .checkbox-label {
+      color: #555;
+    }
+
+    .forgot-link {
+      color: #ff6b00;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .forgot-link:hover {
+      color: #ff914d;
+      text-decoration: underline;
+    }
+
+    /* --- Login Button --- */
+    .login-button {
+      width: 100%;
+      padding: 14px;
+      background-color: #ff6b00;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.1s;
+    }
+
+    .login-button:hover {
+      background-color: #ff914d;
+    }
+
+    .login-button:active {
+      transform: scale(0.98);
+    }
+
+    /* --- Sign Up Section --- */
+    .signup-text {
+      text-align: center;
+      margin-top: 25px;
+      color: #555;
+      font-size: 0.95em;
+    }
+
+    .signup-link {
+      color: #ff6b00;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .signup-link:hover {
+      color: #ff914d;
+      text-decoration: underline;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-visual">
+      <h1 class="visual-heading">Welcome Back!</h1>
+      <p class="visual-text">Log in to access your dashboard and features.</p>
+    </div>
+
+    <div class="login-form-wrapper">
+      <h2 class="form-heading">Account Login</h2>
+      <form class="login-form" action="aand.html">
+        <div class="input-group">
+          <label for="text">Username</label>
+          <input type="text" id="email" placeholder="Enter username" minlength="4" maxlength="14" required>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" minlength="8" maxlength="14" required>
+        </div>
+
+        <div class="options-group">
+          <label class="checkbox-label">
+            <input type="checkbox" name="remember"> Remember Me
+          </label>
+          <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="login-button">Log In</button>
+      </form>
+
+      <p class="signup-text">
+        Don’t have an account? <a href="#" class="signup-link">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
